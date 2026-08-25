@@ -6,13 +6,8 @@ const products = [
   { name: "メロン", price: 1200, stock: 0 },
 ];
 
-// 1. 在庫がある商品だけ抽出
 const inStockProducts = products.filter((product) => product.stock > 0);
-
-// 2. 商品名だけの配列を作る
 const productNames = inStockProducts.map((product) => product.name);
-
-// 3. 在庫の合計金額を計算する
 const totalValue = inStockProducts.reduce((total, product) => {
   return total + product.price * product.stock;
 }, 0);
@@ -20,3 +15,14 @@ const totalValue = inStockProducts.reduce((total, product) => {
 console.log("在庫あり商品:", inStockProducts);
 console.log("商品名一覧:", productNames);
 console.log("在庫の合計金額:", totalValue);
+
+// ここから画面表示用の処理
+const listEl = document.getElementById("in-stock-list");
+inStockProducts.forEach((product) => {
+  const li = document.createElement("li");
+  li.textContent = `${product.name}(在庫:${product.stock}個 / 単価:${product.price}円)`;
+  listEl.appendChild(li);
+});
+
+document.getElementById("product-names").textContent = productNames.join("、");
+document.getElementById("total-value").textContent = `${totalValue}円`;
