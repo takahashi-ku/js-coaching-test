@@ -32,5 +32,19 @@ document.getElementById("btn-out-of-stock").addEventListener("click", () => {
   renderProducts(outOfStockProducts);
 });
 
+document.getElementById("btn-add").addEventListener("click", () => {
+  const name = document.getElementById("input-name").value;
+  const price = Number(document.getElementById("input-price").value);
+  const stock = Number(document.getElementById("input-stock").value);
+
+  products.push({ name, price, stock });
+
+  renderProducts(products);
+
+  document.getElementById("input-name").value = "";
+  document.getElementById("input-price").value = "";
+  document.getElementById("input-stock").value = "";
+});
+
 // 初期表示(ページを開いた時点で全件表示)
 renderProducts(products);
