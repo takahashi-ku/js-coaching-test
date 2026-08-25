@@ -6,23 +6,31 @@ const products = [
   { name: "メロン", price: 1200, stock: 0 },
 ];
 
-const inStockProducts = products.filter((product) => product.stock > 0);
-const productNames = inStockProducts.map((product) => product.name);
-const totalValue = inStockProducts.reduce((total, product) => {
-  return total + product.price * product.stock;
-}, 0);
+// 商品リストを画面に描画する関数
+const renderProducts = (list) => {
+  const listEl = document.getElementById("product-list");
+  listEl.innerHTML = "";
+  list.forEach((product) => {
+    const li = document.createElement("li");
+    li.textContent = `${product.name}(在庫:${product.stock}個 / 単価:${product.price}円)`;
+    listEl.appendChild(li);
+  });
+};
 
-console.log("在庫あり商品:", inStockProducts);
-console.log("商品名一覧:", productNames);
-console.log("在庫の合計金額:", totalValue);
-
-// ここから画面表示用の処理
-const listEl = document.getElementById("in-stock-list");
-inStockProducts.forEach((product) => {
-  const li = document.createElement("li");
-  li.textContent = `${product.name}(在庫:${product.stock}個 / 単価:${product.price}円)`;
-  listEl.appendChild(li);
+// ボタンのイベント設定
+document.getElementById("btn-all").addEventListener("click", () => {
+  renderProducts(products);
 });
 
-document.getElementById("product-names").textContent = productNames.join("、");
-document.getElementById("total-value").textContent = `${totalValue}円`;
+document.getElementById("btn-in-stock").addEventListener("click", () => {
+  const inStockProducts = products.filter((product) => product.stock > 0);
+  renderProducts(inStockProducts);
+});
+
+document.getElementById("btn-out-of-stock").addEventListener("click", () => {
+  const outOfStockProducts = products.filter((product) => product.stock === 0);
+  renderProducts(outOfStockProducts);
+});
+
+// 初期表示(ページを開いた時点で全件表示)
+renderProducts(products);
